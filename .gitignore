@@ -1,9 +1,10 @@
-.env
-.venv/
-venv/
 __pycache__/
 *.py[cod]
+.env
+backend/data/
 *.db
-*.sqlite
-*.sqlite3
-.pytest_cache/
+*.db-wal
+*.db-shm
+.DS_Store
+.vscode/*
+!.vscode/settings.json

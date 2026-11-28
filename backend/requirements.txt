@@ -1,3 +1,1 @@
-# Zero external dependencies required for core runtime (Python 3.10+ stdlib only)
-# Optional development/testing tools:
-# pytest>=8.0.0
+# ScopeLedger's backend uses only the Python 3.10+ standard library. Nothing to install.

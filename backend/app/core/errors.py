@@ -7,7 +7,7 @@ class AppError(Exception):
         message: str,
         status_code: int = 400,
         code: str = "BAD_REQUEST",
-        details: Optional[dict[str, Any]] = None,
+        details: Optional[dict] = None,
     ) -> None:
         super().__init__(message)
         self.message = message
@@ -17,7 +17,7 @@ class AppError(Exception):
 
 
 class ValidationError(AppError):
-    def __init__(self, message: str, details: Optional[dict[str, Any]] = None) -> None:
+    def __init__(self, message: str, details: Optional[dict] = None) -> None:
         super().__init__(message, status_code=422, code="VALIDATION_ERROR", details=details)
 
 
@@ -37,10 +37,16 @@ class NotFoundError(AppError):
 
 
 class ConflictError(AppError):
-    def __init__(self, message: str = "State conflict detected.") -> None:
-        super().__init__(message, status_code=409, code="CONFLICT")
+    def __init__(self, message: str = "State conflict detected.", details: Optional[dict] = None) -> None:
+        super().__init__(message, status_code=409, code="CONFLICT", details=details)
+
+
+class PayloadTooLargeError(AppError):
+    def __init__(self, message: str = "Request body is too large.") -> None:
+        super().__init__(message, status_code=413, code="PAYLOAD_TOO_LARGE")
 
 
 class RateLimitError(AppError):
-    def __init__(self, message: str = "Too many requests. Please slow down.") -> None:
-        super().__init__(message, status_code=429, code="RATE_LIMITED")
+    def __init__(self, message: str = "Too many requests. Please slow down.", retry_after: int = 60) -> None:
+        super().__init__(message, status_code=429, code="RATE_LIMITED", details={"retry_after": retry_after})
+        self.retry_after = retry_after
